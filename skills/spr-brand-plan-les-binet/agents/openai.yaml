@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Les Binet"
+  short_description: "Share of Search and tactical plan"
+  default_prompt: "Use $spr-brand-plan-les-binet for Share of Search or tactical plan."
+policy:
+  allow_implicit_invocation: false
+

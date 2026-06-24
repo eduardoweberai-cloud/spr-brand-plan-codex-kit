@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Byron Sharp"
+  short_description: "Competitor and distinctiveness analysis"
+  default_prompt: "Use $spr-brand-plan-byron-sharp for SPR competitor analysis."
+policy:
+  allow_implicit_invocation: false
+

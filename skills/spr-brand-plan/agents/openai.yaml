@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Brand Plan"
+  short_description: "Run the SPR Brand Plan squad"
+  default_prompt: "Use $spr-brand-plan to run or test the SPR Brand Plan flow."
+policy:
+  allow_implicit_invocation: false
+

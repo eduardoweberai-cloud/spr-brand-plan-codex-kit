@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Planner Interviewer"
+  short_description: "Run kickoff and interview steps"
+  default_prompt: "Use $spr-brand-plan-planner-interviewer for Brand Plan kickoff and interviews."
+policy:
+  allow_implicit_invocation: false
+

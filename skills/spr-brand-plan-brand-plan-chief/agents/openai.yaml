@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Brand Plan Chief"
+  short_description: "Orchestrate the full SPR Brand Plan"
+  default_prompt: "Use $spr-brand-plan-brand-plan-chief to activate the Brand Plan maestro."
+policy:
+  allow_implicit_invocation: false
+

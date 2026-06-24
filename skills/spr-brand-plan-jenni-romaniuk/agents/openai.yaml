@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Jenni Romaniuk"
+  short_description: "Brand research and strategic definitions"
+  default_prompt: "Use $spr-brand-plan-jenni-romaniuk for CEPs and distinctive assets."
+policy:
+  allow_implicit_invocation: false
+

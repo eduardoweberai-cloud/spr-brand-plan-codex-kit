@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Peter Field"
+  short_description: "Chronology and budget split"
+  default_prompt: "Use $spr-brand-plan-peter-field for chronology or budget."
+policy:
+  allow_implicit_invocation: false
+

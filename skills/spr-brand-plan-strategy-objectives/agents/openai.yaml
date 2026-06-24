@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Strategy Objectives"
+  short_description: "SMART brand objectives"
+  default_prompt: "Use $spr-brand-plan-strategy-objectives for Brand Plan objectives."
+policy:
+  allow_implicit_invocation: false
+

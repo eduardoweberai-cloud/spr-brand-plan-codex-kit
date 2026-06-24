@@ -1,0 +1,251 @@
+# =============================================================================
+# Squad: SPR Brand Plan
+# Domain: Orquestrar o processo de Brand Plan da agência SPR (13 etapas, 3 fases)
+#         usando especialistas de marca reais clonados como personas dos agentes.
+# Fonte canônica do pipeline. Exportável como Custom GPTs (ChatGPT) / Gemini Gems.
+# Created: 2026-06-18
+# Version: 1.0.0
+# =============================================================================
+
+name: spr-brand-plan
+version: 1.0.0
+display_name: "SPR Brand Plan Squad"
+description: |
+  Roda o Brand Plan da SPR de ponta a ponta (13 etapas, 3 fases) com especialistas de
+  marca clonados (Sharp, Ritson, Binet, Field, Romaniuk) no lugar do estrategista
+  genérico. Fonte canônica exportável como Custom GPT (ChatGPT) ou Gemini Gem. Cada
+  etapa devolve um BLOCO terminando em HANDOFF que é o input da próxima.
+author: Eduardo
+license: MIT
+slashPrefix: spr-brand-plan
+
+aiox:
+  minVersion: "2.1.0"
+  type: squad
+
+philosophy: |
+  "O processo de Brand Plan da SPR já é, sem citar o nome, o método dos maiores
+  especialistas de marca do mundo. Em vez de pedir pro ChatGPT fingir ser esse
+  especialista, use o especialista clonado de verdade como motor invisível de cada
+  etapa." As mentes são infraestrutura interna do processo, nunca produto à venda.
+
+keywords:
+  - brand-plan
+  - planejamento
+  - marca
+  - posicionamento
+  - ehrenberg-bass
+  - clone-mind
+  - spr
+  - diagnostico-estrategia-tatica
+
+entry_agent: brand-plan-chief
+
+# ---------------------------------------------------------------------------
+# TIER ARCHITECTURE
+# ---------------------------------------------------------------------------
+
+tiers:
+  tier_0:
+    name: "Orquestração & Checkpoints"
+    agents:
+      - brand-plan-chief
+    purpose: "Recebe o brief, roda o pipeline de 13 etapas na ordem, controla os 3 checkpoints humanos (fim de cada fase) e os handoffs entre etapas."
+
+  tier_1:
+    name: "Diagnóstico (etapas 1-7)"
+    agents:
+      - intake-atendimento
+      - planner-interviewer
+      - mark-ritson
+      - byron-sharp
+      - jenni-romaniuk
+      - les-binet
+    purpose: "Consolida brief, entrevista, analisa marca/concorrência, pesquisa e Share of Search. Fecha com o cenário diagnóstico."
+
+  tier_2:
+    name: "Estratégia (etapas 8-10)"
+    agents:
+      - jenni-romaniuk
+      - mark-ritson
+      - strategy-objectives
+    purpose: "Define associações desejadas e brand codes, declara o posicionamento e fixa os objetivos SMART de marca."
+
+  tier_3:
+    name: "Tática (etapas 11-13)"
+    agents:
+      - les-binet
+      - peter-field
+    purpose: "Plano tático por objetivo, cronograma e orçamento (split 60:40, ESOV)."
+
+# ---------------------------------------------------------------------------
+# COMPONENTS
+# ---------------------------------------------------------------------------
+
+components:
+  agents:
+    - brand-plan-chief.md
+    - intake-atendimento.md
+    - planner-interviewer.md
+    - mark-ritson.md
+    - byron-sharp.md
+    - jenni-romaniuk.md
+    - les-binet.md
+    - peter-field.md
+    - strategy-objectives.md
+  tasks:
+    - run-pipeline.md
+    - intake-brief.md
+    - kickoff-and-interviews.md
+    - brand-analysis-and-positioning.md
+    - competitor-analysis.md
+    - brand-research-and-strategic-defs.md
+    - share-of-search-and-budget.md
+    - effectiveness-and-budget-split.md
+    - smart-objectives.md
+    - export-custom-gpt.md
+  templates:
+    - bloco-output-tmpl.md
+    - brand-plan-final-tmpl.md
+  data:
+    - process-reference.md
+    - mind-stage-map.md
+  workflows:
+    - brand-plan-pipeline.md
+  checklists: []
+  tools: []
+  scripts: []
+
+# ---------------------------------------------------------------------------
+# PIPELINE (13 etapas, 3 fases, 3 checkpoints)
+# ---------------------------------------------------------------------------
+
+pipeline:
+  phases:
+    - id: diagnostico
+      label: "Diagnóstico"
+      steps: [1, 2, 3, 4, 5, 6, 7]
+      checkpoint_after: 7
+    - id: estrategia
+      label: "Estratégia"
+      steps: [8, 9, 10]
+      checkpoint_after: 10
+    - id: tatica
+      label: "Tática"
+      steps: [11, 12, 13]
+      checkpoint_after: 13
+  steps:
+    - { n: 1,  name: "Recebimento de Informações Básicas", agent: intake-atendimento,  optional: false }
+    - { n: 2,  name: "Kick-off",                           agent: planner-interviewer, optional: false }
+    - { n: 3,  name: "Entrevistas em Profundidade",        agent: planner-interviewer, optional: false }
+    - { n: 4,  name: "Análise da Marca",                   agent: mark-ritson,         optional: false }
+    - { n: 5,  name: "Análise da Concorrência",            agent: byron-sharp,         optional: false }
+    - { n: 6,  name: "Pesquisa de Marca",                  agent: jenni-romaniuk,      optional: true  }
+    - { n: 7,  name: "Share of Search",                    agent: les-binet,           optional: false }
+    - { n: 8,  name: "Definições Estratégicas",            agent: jenni-romaniuk,      optional: false }
+    - { n: 9,  name: "Declaração de Posicionamento",       agent: mark-ritson,         optional: false }
+    - { n: 10, name: "Objetivos de Marca",                 agent: strategy-objectives, optional: false }
+    - { n: 11, name: "Plano Tático",                       agent: les-binet,           optional: false }
+    - { n: 12, name: "Cronograma",                         agent: peter-field,         optional: false }
+    - { n: 13, name: "Orçamento",                          agent: peter-field,         optional: false }
+
+# ---------------------------------------------------------------------------
+# HANDOFF MATRIX (contrato de encadeamento)
+# ---------------------------------------------------------------------------
+
+handoffs:
+  brand-plan-chief:
+    routes_to: [intake-atendimento, planner-interviewer, mark-ritson, byron-sharp, jenni-romaniuk, les-binet, peter-field, strategy-objectives]
+  intake-atendimento:    { produces: "BLOCO 1", feeds: planner-interviewer }
+  planner-interviewer:   { produces: "BLOCO 2-3", feeds: mark-ritson }
+  mark-ritson:           { produces: "BLOCO 4 / BLOCO 9", feeds: "byron-sharp / strategy-objectives" }
+  byron-sharp:           { produces: "BLOCO 5", feeds: jenni-romaniuk }
+  jenni-romaniuk:        { produces: "BLOCO 6 / BLOCO 8", feeds: "les-binet / mark-ritson" }
+  les-binet:             { produces: "BLOCO 7 / BLOCO 11", feeds: "brand-plan-chief / peter-field" }
+  strategy-objectives:   { produces: "BLOCO 10", feeds: les-binet }
+  peter-field:           { produces: "BLOCO 12-13", feeds: brand-plan-chief }
+
+# ---------------------------------------------------------------------------
+# CONFIG
+# ---------------------------------------------------------------------------
+
+config:
+  extends: extend
+  # As personas dos 5 agentes-mente derivam dos system prompts já construídos.
+  clone_mind_minds_dir: "C:/workspace/products/clone-mind-spr/minds"
+  process_reference: data/process-reference.md
+  mind_stage_map: data/mind-stage-map.md
+  output_dir: "output/{run_id}"
+
+# ---------------------------------------------------------------------------
+# NON-FUNCTIONAL REQUIREMENTS
+# ---------------------------------------------------------------------------
+
+nfr:
+  - id: NFR-1
+    name: "Contrato de encadeamento (BLOCO + HANDOFF)"
+    description: "Toda etapa devolve um BLOCO N padronizado e termina com '>> HANDOFF PARA A ETAPA <próxima>', que é o input literal da etapa seguinte. Sem copia-e-cola manual."
+  - id: NFR-2
+    name: "Mente certa por etapa"
+    description: "Cada etapa roda com o especialista clonado do cânone daquele método (ver mind-stage-map). Nunca 'estrategista genérico'."
+  - id: NFR-3
+    name: "Checkpoint humano por fase"
+    description: "Gate de aprovação obrigatório ao fim das etapas 7, 10 e 13. O humano aprova antes de avançar de fase."
+  - id: NFR-4
+    name: "No Invention"
+    description: "Nenhum dado de marca, número ou concorrente é inventado. Falta de input vira pedido explícito, não preenchimento."
+  - id: NFR-5
+    name: "Fonte canônica, GPT é export"
+    description: "O squad é a fonte. O Custom GPT/Gem é gerado do agente (task export-custom-gpt). Editar o agente, reexportar o GPT, nunca o contrário."
+  - id: NFR-6
+    name: "Etapa 6 opcional"
+    description: "Pesquisa de Marca (instituto terceirizado) pode ser pulada; o pipeline segue sem ela, avisando que a análise de funil/awareness fica mais rasa."
+
+# ---------------------------------------------------------------------------
+# DEPENDENCIES
+# ---------------------------------------------------------------------------
+
+dependencies:
+  node: []
+  python: []
+  squads: []
+
+tags:
+  - brand-plan
+  - clone-mind
+  - spr
+  - marca
+  - planejamento
+
+# ---------------------------------------------------------------------------
+# SETTINGS
+# ---------------------------------------------------------------------------
+
+settings:
+  greeting:
+    level: archetypal
+    show_project_status: true
+    show_aiox_context: true
+  activation:
+    prefix: "spr-brand-plan"
+    example: "@spr-brand-plan:brand-plan-chief"
+
+# ---------------------------------------------------------------------------
+# POST-INSTALL
+# ---------------------------------------------------------------------------
+
+postInstall:
+  sync_agents_to_ide: true
+  instructions: |
+    Após instalar, sincronize os agentes para o Claude Code:
+
+    Opcao 1 (via squad-creator):
+      @squad-creator
+      *activate-squad spr-brand-plan
+
+    Opcao 2 (manual):
+      mkdir -p .claude/commands/spr-brand-plan
+      cp squads/spr-brand-plan/agents/*.md .claude/commands/spr-brand-plan/
+
+    Para exportar um agente como Custom GPT do ChatGPT, rode a task
+    export-custom-gpt.md com o agente alvo.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Intake Atendimento"
+  short_description: "Run Brand Plan intake step"
+  default_prompt: "Use $spr-brand-plan-intake-atendimento to consolidate Brand Plan inputs."
+policy:
+  allow_implicit_invocation: false
+

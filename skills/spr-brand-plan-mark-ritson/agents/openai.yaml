@@ -1,0 +1,7 @@
+interface:
+  display_name: "SPR Mark Ritson"
+  short_description: "Brand analysis and positioning"
+  default_prompt: "Use $spr-brand-plan-mark-ritson for SPR Brand Plan analysis or positioning."
+policy:
+  allow_implicit_invocation: false
+
